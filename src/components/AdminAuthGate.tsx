@@ -155,10 +155,10 @@ export function AdminAuthGate({
           {!isLoading && isUnconfigured && (
             <div className="mt-6 p-4 bg-[#EDE9E3]/70 border border-[#1F1D1A]/15 text-[13px] leading-relaxed text-[#3B3732] space-y-2">
               <p>
-                No painel da Netlify, acesse{' '}
-                <strong>Site configuration → Environment variables</strong>,
-                adicione a variável <strong>ADMIN_PASSWORD</strong> com a sua
-                senha e faça um novo deploy.
+                Nas configurações da sua hospedagem (Vercel ou Netlify), acesse{' '}
+                <strong>Environment Variables</strong>, adicione a variável{' '}
+                <strong>ADMIN_PASSWORD</strong> com a sua senha e faça um novo
+                deploy.
               </p>
             </div>
           )}

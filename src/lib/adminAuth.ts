@@ -24,7 +24,7 @@ async function readJsonOrThrow<T>(res: Response): Promise<T> {
   const contentType = res.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
     throw new Error(
-      'Este endereço foi publicado sem o servidor de autenticação. Para ativar o login na Netlify, conecte o repositório (com netlify/functions) e defina ADMIN_PASSWORD nas variáveis de ambiente.'
+      'Este endereço foi publicado sem o servidor de autenticação. Na Vercel ou Netlify, conecte o repositório e defina ADMIN_PASSWORD em Environment Variables.'
     );
   }
   return (await res.json()) as T;
@@ -45,7 +45,7 @@ export async function fetchAdminStatus(
   if (!res.ok) {
     if (res.status === 404) {
       throw new Error(
-        'Este endereço foi publicado sem o servidor de autenticação. Para ativar o login na Netlify, conecte o repositório (com netlify/functions) e defina ADMIN_PASSWORD nas variáveis de ambiente.'
+        'Este endereço foi publicado sem o servidor de autenticação. Na Vercel ou Netlify, conecte o repositório e defina ADMIN_PASSWORD em Environment Variables.'
       );
     }
     throw new Error(await parseError(res, 'Não foi possível verificar o acesso.'));
